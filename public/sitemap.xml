@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://boboboyz.biz.id/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://boboboyz.biz.id/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://boboboyz.biz.id/assets/img/stage-duo-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://boboboyz.biz.id/assets/img/booth-red-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://boboboyz.biz.id/assets/img/turntable-floor-1280.webp</image:loc></image:image>
+    <image:image><image:loc>https://boboboyz.biz.id/assets/img/cdj-console-598.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://boboboyz.biz.id/assets/video/showreel-poster.webp</video:thumbnail_loc>
+      <video:title>Showreel DJ BoboBoyz · 80proof.ultra</video:title>
+      <video:description>Showreel vertikal 9:16 duo DJ Valent &amp; DJ G-Blo.</video:description>
+      <video:content_loc>https://boboboyz.biz.id/assets/video/showreel-80proof.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
+  </url>
+</urlset>
