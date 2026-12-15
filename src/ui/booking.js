@@ -1,4 +1,5 @@
 import { waLink } from '../config.js';
+import { enhanceSelect } from './select.js';
 
 const fmtDate = (v) => {
   if (!v) return '';
@@ -38,6 +39,9 @@ export function initBooking({ scrollTo } = {}) {
     nama: form.querySelector('#f-name'),
     catatan: form.querySelector('#f-note'),
   };
+  // Dropdown kustom membungkus <select> asli; setter `.value` di-override sehingga prefill
+  // dari kartu acara ([data-event]) langsung memperbarui label tombol.
+  enhanceSelect(f.jenis, { theme: 'club' });
   const today = new Date();
   const iso = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
   f.tanggal.min = iso(today);

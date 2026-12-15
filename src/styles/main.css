@@ -20,6 +20,7 @@
   --pad: clamp(20px, 4.4vw, 64px);
   --radius: 22px;
   --nav-h: 64px;
+  --cs-safe-top: 88px;
   color-scheme: dark;
 }
 
@@ -417,6 +418,70 @@ html.motion-on .member__disc { animation: spin 9s linear infinite; }
 .field input::-webkit-calendar-picker-indicator { filter: invert(0.8) sepia(1) hue-rotate(150deg) saturate(4); cursor: pointer; }
 .field__err { font-size: 13px; color: #fda4af; min-height: 0; }
 .field__err:empty { display: none; }
+
+/* ---------- Dropdown kustom: Dark Club Vinyl Stage ---------- */
+.cs { position: relative; min-width: 0; }
+.cs.is-open { z-index: 30; }
+.cs__native { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.cs__trigger {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 14px 0 16px; border-radius: 14px;
+  background: rgba(11, 7, 24, 0.85); border: 1px solid rgba(167, 139, 250, 0.32); color: var(--ink);
+  font: 500 16px/1.2 var(--sans); text-align: left; cursor: pointer; transition: border-color 0.2s, box-shadow 0.25s;
+}
+.cs__trigger:hover { border-color: rgba(167, 139, 250, 0.6); }
+.cs__trigger:focus-visible { outline: none; border-color: var(--cyan-hi); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2); }
+.cs.is-open .cs__trigger { border-color: var(--magenta); box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.18), 0 0 26px -6px rgba(236, 72, 153, 0.55); }
+.cs__trigger[aria-invalid='true'] { border-color: #fb7185; box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.18); }
+.cs__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs.is-empty .cs__value { color: #8c84a8; }
+.cs__chev { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--cyan-hi); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.45)); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.cs.is-open .cs__chev { transform: rotate(180deg); }
+.cs__panel {
+  position: absolute; left: 0; right: 0; top: calc(100% + 10px); max-height: min(380px, 58vh);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: rgba(147, 51, 234, 0.6) transparent;
+  padding: 8px; border-radius: 18px; border: 1px solid transparent; counter-reset: trk;
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(236, 72, 153, 0.12), transparent 55%) padding-box,
+    radial-gradient(120% 90% at 100% 100%, rgba(6, 182, 212, 0.1), transparent 60%) padding-box,
+    linear-gradient(180deg, #16102c 0%, #110c22 100%) padding-box,
+    linear-gradient(135deg, rgba(236, 72, 153, 0.85), rgba(147, 51, 234, 0.7) 50%, rgba(6, 182, 212, 0.85)) border-box;
+  box-shadow: 0 34px 80px -30px rgba(236, 72, 153, 0.55), 0 0 44px -14px rgba(6, 182, 212, 0.35), 0 18px 40px -20px rgba(0, 0, 0, 0.9);
+  color: var(--ink-2); transform-origin: top center; animation: cs-in 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.cs__panel[hidden] { display: none !important; }
+.cs.is-up .cs__panel { top: auto; bottom: calc(100% + 10px); transform-origin: bottom center; animation-name: cs-in-up; }
+.cs__panel:focus { outline: none; }
+.cs__option {
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 10px 12px; border-radius: 12px;
+  font-size: 15.5px; font-weight: 500; line-height: 1.3; cursor: pointer; transition: background-color 0.15s, color 0.15s;
+}
+.cs__option + .cs__option { margin-top: 2px; }
+.cs__option::before {
+  counter-increment: trk; content: counter(trk, decimal-leading-zero); flex: none; width: 24px;
+  font: 600 11px/1 var(--sans); letter-spacing: 0.08em; color: rgba(167, 139, 250, 0.55); font-variant-numeric: tabular-nums;
+}
+.cs__option--empty::before { content: '—'; counter-increment: none; }
+.cs__label { flex: 1; min-width: 0; }
+.cs__option--empty { color: #8c84a8; }
+.cs__option.is-active { background: linear-gradient(90deg, rgba(236, 72, 153, 0.16), rgba(147, 51, 234, 0.1) 60%, rgba(6, 182, 212, 0.06)); color: var(--ink); }
+.cs__option[aria-selected='true'] { color: #fff; background: linear-gradient(90deg, rgba(236, 72, 153, 0.24), rgba(147, 51, 234, 0.14) 60%, rgba(6, 182, 212, 0.08)); box-shadow: inset 0 0 0 1px rgba(236, 72, 153, 0.35); }
+.cs__option[aria-selected='true']::before { color: var(--cyan-hi); text-shadow: 0 0 10px rgba(34, 211, 238, 0.7); }
+.cs__option[aria-disabled='true'] { opacity: 0.45; cursor: default; }
+/* indikator aktif: piringan vinyl mini dengan glow neon */
+.cs__check { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--cyan-hi); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.6); filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.8)); transition: opacity 0.2s, transform 0.2s; }
+.cs__option[aria-selected='true'] .cs__check { opacity: 1; transform: none; }
+@keyframes cs-in { from { opacity: 0; transform: translateY(-8px) scale(0.98); } }
+@keyframes cs-in-up { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@media (min-width: 720px) {
+  .cs__panel { left: auto; min-width: max(100%, 300px); }
+}
+@media (max-width: 640px) {
+  .cs__option { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cs__panel { animation: none; }
+  .cs__trigger, .cs__chev, .cs__option, .cs__check { transition: none; }
+}
 .form__preview { border-radius: 16px; border: 1px dashed rgba(34, 211, 238, 0.4); padding: 14px 16px; background: rgba(6, 182, 212, 0.05); }
 .form__preview-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan-hi); margin-bottom: 8px; font-weight: 600; }
 .form__preview pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: 500 14.5px/1.55 var(--sans); color: var(--ink-2); }
@@ -435,7 +500,24 @@ html.motion-on .member__disc { animation: spin 9s linear infinite; }
 .footer__links a { text-decoration: none; color: var(--ink-2); font-weight: 600; }
 .footer__links a:hover { color: var(--cyan-hi); }
 .nowrap { white-space: nowrap; }
-.footer__fine { margin-top: 18px; font-size: 13px; color: var(--muted); }
+.footer__base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding: 22px 0 20px; border-bottom: 1px solid var(--line); }
+.footer__copy { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+/* Colophon studio: label mikro + garis neon + wordmark resmi Kunproduction (dark mode) */
+.colophon { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; padding: 6px 0; color: var(--muted); text-decoration: none; }
+.colophon__label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; line-height: 1.55; transition: color 0.3s; }
+.colophon__rule { flex: none; width: 1px; height: 30px; background: linear-gradient(180deg, var(--magenta), var(--purple) 55%, var(--cyan)); box-shadow: 0 0 10px rgba(236, 72, 153, 0.55); }
+.colophon__logo { flex: none; width: auto; height: 42px; opacity: 0.9; transition: opacity 0.3s, filter 0.3s; }
+.colophon:hover .colophon__label, .colophon:focus-visible .colophon__label { color: var(--cyan-hi); }
+.colophon:hover .colophon__logo, .colophon:focus-visible .colophon__logo { opacity: 1; filter: drop-shadow(0 0 14px rgba(236, 72, 153, 0.35)); }
+.colophon:focus-visible { outline: 2px solid var(--cyan-hi); outline-offset: 4px; border-radius: 6px; }
+.footer__fine { margin-top: 16px; font-size: 12px; letter-spacing: 0.02em; color: var(--muted); opacity: 0.85; }
+@media (max-width: 560px) {
+  .footer__base { flex-direction: column; align-items: flex-start; }
+  .colophon { gap: 12px; }
+  .colophon__label { font-size: 10px; letter-spacing: 0.18em; }
+  .colophon__label > span { display: block; }
+  .colophon__logo { height: 38px; }
+}
 
 /* Lightbox */
 .lightbox {

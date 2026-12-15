@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'DJ BoboBoyz',
-  waNumber: '6281977722033',
-  waDisplay: '+62 819-7772-2033',
+  waNumber: '27748304118',
+  waDisplay: 'Hubungi Admin',
   instagram: 'https://www.instagram.com/djboboboyz/',
   bpm: 128,
 };
