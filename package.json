@@ -4,6 +4,14 @@
   "version": "1.0.0",
   "type": "module",
   "description": "DJ BoboBoyz — Official EPK (boboboyz.biz.id): 3D audio-reactive scroll stage",
+  "homepage": "https://boboboyz.biz.id",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lexyth-kun/boboboyz.git"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
   "scripts": {
     "dev": "vite --port 4183",
     "build": "vite build",
