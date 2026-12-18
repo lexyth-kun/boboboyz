@@ -15,7 +15,7 @@ npm run preview   # uji hasil build di http://localhost:4183
 ```
 
 **Cloudflare Pages:** build command `npm run build`, output directory `dist`.
-`public/_headers` (cache + header keamanan), `public/robots.txt`, `public/sitemap.xml` dan `404.html` ikut tersalin ke `dist/`.
+`public/_headers` (cache, header keamanan, dan CSP yang mengizinkan Cloudflare Web Analytics), `public/robots.txt`, `public/sitemap.xml` dan `404.html` ikut tersalin ke `dist/`.
 
 ## Struktur
 
@@ -34,14 +34,19 @@ Koreografi scroll: **Hero** (sudut atas deck) → **01 Deck** (top-down, piringa
 
 ## Aset
 
-- Foto: `05_Foto_Kurasi_Sumber_Terpercaya` (Pexels & Wikimedia Commons) → WebP di `public/assets/img/`
-  lewat `npm run assets` (`scripts/convert-assets.sh`, memakai ffmpeg + libwebp).
-- **Showreel `public/assets/video/showreel-80proof.mp4` saat ini adalah montase SEMENTARA**
-  (foto kurasi + groove sintetis 128 BPM, dibuat oleh `scripts/make-showreel.sh`), bukan rekaman asli.
-  Ganti dengan recap CapCut 80proof.ultra yang asli cukup dengan menimpa file dengan nama yang sama
-  (MP4 H.264, 9:16) dan `showreel-poster.webp`. Kode tidak perlu diubah.
-- Foto profil DJ Valent & DJ G-Blo belum tersedia, jadi kartu profil memakai monogram. Foto stok duo DJ
-  hanya dipakai sebagai suasana panggung dan tidak diberi label nama.
+Semua foto dan video berasal dari rekaman panggung asli DJ BoboBoyz di
+`03_Laporan-PKL-UMT/Fokus Website/Aset_Karya_Asli_Klien/03_DJ-BoboBoyz-dan-80proof/`.
+
+- **Galeri** (`public/assets/img/`): `npm run assets` (`scripts/convert-assets.sh`) mengambil satu frame
+  tertajam per momen (dipilih dengan ffmpeg `blurdetect` + inspeksi visual) dan menyimpannya sebagai WebP:
+  `<nama>-1080.webp` (frame utuh 9:16 untuk lightbox) dan potongan grid `<nama>-640|960.webp`.
+  Script ini juga membuat `public/assets/video/showreel-poster.webp`.
+- **Showreel** `public/assets/video/showreel-80proof.mp4`: `sh scripts/make-showreel.sh` menyusun recap
+  ±28 detik (club night, brand activation, kartu lineup 80proof.ultra) dengan musik recap club night.
+  H.264 High + AAC, 720x1280, 30 fps, `+faststart`, target ≤ 10 MB (batas file Cloudflare Pages 25 MB).
+- **`og-image.jpg` (1200x630) dan `preview.png` (1920x1080)**: komposisi `scripts/og/og.html`
+  (foto galeri + tipografi Syne/Space Grotesk), di-render dengan Playwright pada dua ukuran tersebut.
+- Kartu profil memakai monogram; foto galeri tidak diberi label nama per orang.
 
 ## Model GLB (opsional)
 
@@ -58,4 +63,4 @@ Selama flag `false`, tidak ada request ke `/assets/models/` (console bersih).
 - `prefers-reduced-motion` dihormati (tanpa Lenis, tanpa animasi otomatis); tombol ⏸ di nav menjeda semua gerak.
 - Denyut visual mengikuti kick 128 BPM (≈2,1 Hz, envelope halus), jadi tidak ada kedipan di atas 3 Hz.
 - Panggung 3D dimuat sebagai chunk terpisah dan berhenti render saat konten EPK menutupi layar.
-- Showreel baru dimuat saat tombol putar ditekan; foto galeri `loading="lazy"`.
+- `<video>` showreel dibuat saat tombol putar ditekan; foto galeri `loading="lazy"`.

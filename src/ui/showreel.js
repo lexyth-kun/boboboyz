@@ -14,7 +14,7 @@ export function initShowreel({ groove }) {
       video.playsInline = true;
       video.controls = true;
       video.preload = 'auto';
-      video.setAttribute('aria-label', 'Showreel DJ BoboBoyz 80proof.ultra');
+      video.setAttribute('aria-label', 'Showreel DJ BoboBoyz');
       player.appendChild(video);
       video.addEventListener('play', () => { if (groove?.playing) groove.stop(); });
     }

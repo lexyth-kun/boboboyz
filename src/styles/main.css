@@ -76,7 +76,7 @@ html.stage-off #stage { opacity: 0; }
   background:
     radial-gradient(60% 50% at 70% 40%, rgba(147, 51, 234, 0.45), transparent 70%),
     linear-gradient(180deg, rgba(11, 7, 24, 0.35), var(--bg) 92%),
-    url('/assets/img/cdj-console-598.webp') 70% 40% / cover no-repeat;
+    url('/assets/img/cdj-point-1080.webp') 50% 30% / cover no-repeat;
 }
 html.no-webgl .stage-fallback { display: block; }
 html.no-webgl #stage { display: none; }
@@ -204,7 +204,6 @@ html.motion-on .brand__disc { animation: spin 6s linear infinite; }
 .hero__lead { font-size: clamp(17px, 1.35vw, 19px); color: var(--ink-2); max-width: 520px; }
 .hero__lead strong { color: #fff; font-weight: 700; }
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-.hero__note { font-size: 14px; color: var(--muted); max-width: 440px; }
 .hero__scrollhint {
   position: absolute; left: var(--pad); bottom: 34px;
   display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
@@ -358,7 +357,6 @@ html.motion-on .member__disc { animation: spin 9s linear infinite; }
   font-size: 13px; font-weight: 600; line-height: 1.3; padding: 6px 10px; border-radius: 10px; width: fit-content; max-width: calc(100% - 20px);
   background: rgba(11, 7, 24, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
-.credit { margin-top: 16px; font-size: 13px; color: var(--muted); }
 
 /* Jenis acara */
 .events__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -510,7 +508,6 @@ html.motion-on .member__disc { animation: spin 9s linear infinite; }
 .colophon:hover .colophon__label, .colophon:focus-visible .colophon__label { color: var(--cyan-hi); }
 .colophon:hover .colophon__logo, .colophon:focus-visible .colophon__logo { opacity: 1; filter: drop-shadow(0 0 14px rgba(236, 72, 153, 0.35)); }
 .colophon:focus-visible { outline: 2px solid var(--cyan-hi); outline-offset: 4px; border-radius: 6px; }
-.footer__fine { margin-top: 16px; font-size: 12px; letter-spacing: 0.02em; color: var(--muted); opacity: 0.85; }
 @media (max-width: 560px) {
   .footer__base { flex-direction: column; align-items: flex-start; }
   .colophon { gap: 12px; }
@@ -579,7 +576,7 @@ html.js.reduced [data-reveal] { opacity: 1; transform: none; }
   .hero__lead { font-size: 16px; line-height: 1.55; }
   .hero__ctas { gap: 10px; }
   .hero__ctas .btn { --h: 50px; padding: 0 18px; font-size: 15px; }
-  .hero__note, .hero__side, .hero__scrollhint { display: none; }
+  .hero__side, .hero__scrollhint { display: none; }
   .h2 { font-size: min(8.4vw, 2.4rem); }
 
   .act { min-height: 125vh; align-items: flex-end; padding-bottom: 14vh; }
